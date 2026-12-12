@@ -489,9 +489,12 @@ namespace Voltide.UI
                     row.Online = false;
                 }
 
-                if (!row.Percent.HasValue) row.Value = "休眠";
-                else if (row.Percent.Value >= 100) row.Value = "Full";
-                else row.Value = row.Percent.Value + "%";
+                if (row.Percent.HasValue)
+                    row.Value = row.Percent.Value >= 100 ? "Full" : row.Percent.Value + "%";
+                else if (s.Reading != null && s.Reading.Online)
+                    row.Value = "无电量上报";   // device is present but its protocol exposes no level
+                else
+                    row.Value = "休眠";
 
                 rows.Add(row);
             }

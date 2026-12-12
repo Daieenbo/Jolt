@@ -132,9 +132,9 @@ namespace Voltide.Providers
             DeviceInfo d = new DeviceInfo();
             d.Id = "zowie-dw";
             d.Brand = "ZOWIE";
-            d.Model = "DW 系列";
+            d.Model = "EC2-DW";
             d.Name = "ZOWIE 无线鼠标";
-            d.ShortModel = "ZOWIE DW";
+            d.ShortModel = "EC2-DW";
             d.Kind = DeviceKind.Mouse;
             d.VendorId = cmdInfo.VendorId;
             d.ProductId = cmdInfo.ProductId;

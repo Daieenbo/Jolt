@@ -47,9 +47,22 @@ namespace Voltide.Core
             _providers.Add(new XiberiaT7Provider());
             _providers.Add(new DualSenseProvider());
             _providers.Add(new RapooProvider());
+            _providers.Add(new MchoseV7ProMouseProvider());
+            _providers.Add(new MchoseG87V3Provider());
+            _providers.Add(new KeychronM6Provider());
+            _providers.Add(new SteelSeriesNovaProvider());
+            _providers.Add(new AusdomProvider());
+            _providers.Add(new AtkKeyboardProvider());
+            _providers.Add(new XinmengProvider());
+            _providers.Add(new VkM3Provider());
+            _providers.Add(new InzoneH5Provider());
+            _providers.Add(new AulaSc580SeProvider());
+            _providers.Add(new EweadnX87Provider());
+            _providers.Add(new FlydigiProvider());
+            _providers.Add(new VgnProvider());
+            _providers.Add(new LeadjoyProvider());
             _providers.Add(new RazerProvider());
             _providers.Add(new HeadsetProvider());
-            _providers.Add(new InzoneH5Provider());
         }
 
         public List<DeviceSnapshot> Snapshot()

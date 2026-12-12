@@ -88,7 +88,7 @@ namespace Voltide.Providers
 
                 DeviceInfo d = new DeviceInfo();
                 d.Id = "sony-inzone-h5";
-                d.Brand = "Sony";
+                d.Brand = "SONY";
                 d.Model = "INZONE H5";
                 d.Name = "Sony INZONE H5";
                 d.ShortModel = "INZONE H5";
