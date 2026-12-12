@@ -5,7 +5,7 @@
 <h1 align="center">Jolt</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-1.0.2-74dd7c" alt="Version">
+  <img src="https://img.shields.io/badge/version-1.0.3-74dd7c" alt="Version">
   <img src="https://img.shields.io/badge/platform-Windows-0078d4" alt="Platform">
   <img src="https://img.shields.io/badge/license-MIT-74dd7c" alt="License">
   <img src="https://img.shields.io/badge/fork%20of-Voltide-6b7280" alt="Fork of Voltide">

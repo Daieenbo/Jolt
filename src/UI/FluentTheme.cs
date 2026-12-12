@@ -31,6 +31,7 @@ namespace Voltide.UI
         public const float TipPadY = 5f;
         private const float TipGlyphW = 24f;
         private const float TipGap = 6f;
+        private const float TipValueW = 44f;
 
         // ------------------------------------------------------------ palettes
 
@@ -213,21 +214,29 @@ namespace Voltide.UI
                 using (Graphics g = Graphics.FromImage(probe))
                 {
                     float rowGap = TipGap * scale;
+                    Font valueFont = FontManager.Get(FontKind.MontserratSemiBold, 14f * scale);
+                    float nameMax = 0f, channelMax = 0f, valueMax = 0f;
 
                     foreach (TipRow row in rows)
                     {
                         float nameW = Measure(g, row.Name, NameFont(row.Name, scale));
-                        float valueW = Measure(g, row.Value,
-                            FontManager.Get(FontKind.MontserratSemiBold, 14f * scale));
-                        float channelW = string.IsNullOrEmpty(row.Channel)
-                            ? 0f : Measure(g, row.Channel, ChannelFont(row.Channel, scale));
+                        if (nameW > nameMax) nameMax = nameW;
 
-                        float w = (TipPadX + TipGlyphW) * scale + rowGap + nameW;
-                        if (channelW > 0f) w += rowGap + channelW;
-                        w += rowGap + valueW + TipPadX * scale;
+                        if (!string.IsNullOrEmpty(row.Channel))
+                        {
+                            float channelW = Measure(g, row.Channel, ChannelFont(row.Channel, scale));
+                            if (channelW > channelMax) channelMax = channelW;
+                        }
 
-                        if (w > need) need = w;
+                        float valueW = Measure(g, row.Value, valueFont);
+                        if (valueW > valueMax) valueMax = valueW;
                     }
+
+                    // 渠道列与电量列都按本卡的列宽统一排版，避免逐行随右侧文字宽窄跳动。
+                    float valueCol = Math.Max(TipValueW * scale, valueMax);
+                    need = (TipPadX + TipGlyphW) * scale + rowGap + nameMax;
+                    if (channelMax > 0f) need += rowGap + channelMax + rowGap;
+                    need += rowGap + valueCol + TipPadX * scale;
                 }
             }
 
@@ -262,6 +271,26 @@ namespace Voltide.UI
                 return;
             }
 
+            float gap = TipGap * scale;
+            float right = w - TipPadX * scale;
+            Font tipValueFont = FontManager.Get(FontKind.MontserratSemiBold, 14f * scale);
+            float valueColW = TipValueW * scale;
+            float channelColW = 0f;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                float vw = Measure(g, rows[i].Value, tipValueFont);
+                if (vw > valueColW) valueColW = vw;
+
+                string ch = rows[i].Channel;
+                if (!string.IsNullOrEmpty(ch))
+                {
+                    float cw = Measure(g, ch, ChannelFont(ch, scale));
+                    if (cw > channelColW) channelColW = cw;
+                }
+            }
+            float valueLeft = right - valueColW;
+            float channelRight = valueLeft - gap;
+
             for (int i = 0; i < rows.Count; i++)
             {
                 TipRow row = rows[i];
@@ -277,13 +306,8 @@ namespace Voltide.UI
                 Font valueFont = FontManager.Get(FontKind.MontserratSemiBold, 14f * scale);
                 Font channelFont = ChannelFont(row.Channel, scale);
                 string channel = row.Channel != null ? row.Channel : "";
-
-                float gap = TipGap * scale;
-                float right = w - TipPadX * scale;
-                float valueW = Measure(g, row.Value, valueFont);
                 float channelW = channel.Length > 0 ? Measure(g, channel, channelFont) : 0f;
-                float channelRight = right - valueW - (channelW > 0f ? gap : 0f);
-                float nameRight = channelRight - gap;
+                float nameRight = (channelColW > 0f ? channelRight - gap - channelColW : valueLeft) - gap;
 
                 Font nameFont = NameFont(row.Name, scale);
                 using (SolidBrush brush = new SolidBrush(row.Online ? p.Ink : p.Sub))
@@ -316,7 +340,7 @@ namespace Voltide.UI
                     sf.FormatFlags |= StringFormatFlags.NoWrap;
                     sf.Alignment = StringAlignment.Far;
                     sf.LineAlignment = StringAlignment.Center;
-                    RectangleF box = new RectangleF(0f, top_, right, TipRowH * scale);
+                    RectangleF box = new RectangleF(valueLeft, top_, valueColW, TipRowH * scale);
                     g.DrawString(row.Value, valueFont, brush, box, sf);
                 }
             }
